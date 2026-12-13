@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Playwright нужен только для локальных тестов, браузеры на сборке не скачиваем.
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
+
+# Netlify автоматически подключает Next.js Runtime для App Router.
+# База данных и секреты задаются в панели Netlify, а не в этом файле.
